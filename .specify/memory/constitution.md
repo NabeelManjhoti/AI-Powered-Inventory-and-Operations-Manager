@@ -1,55 +1,42 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: 0.1.0 → 1.0.0
+Modified principles: [PRINCIPLE_1_NAME] → Spec-First Development, [PRINCIPLE_2_NAME] → Deterministic System of Record, [PRINCIPLE_3_NAME] → AI Assistant Role, [PRINCIPLE_4_NAME] → Separation of Concerns, [PRINCIPLE_5_NAME] → Production Realism
+Added sections: Section 2 (Technology Constraints), Section 3 (Development Standards)
+Removed sections: None
+Templates requiring updates: .specify/templates/plan-template.md ⚠ pending, .specify/templates/spec-template.md ⚠ pending, .specify/templates/tasks-template.md ⚠ pending
+Follow-up TODOs: None
+-->
+# AI-Powered Inventory & Operations Manager Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-First Development
+No feature exists without a written specification. Every API endpoint must map to a spec section, and all business rules must be explicit and testable.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Deterministic System of Record
+Inventory data must never depend on AI output. The system must work fully without AI - AI provides insights, summaries, and forecasts only.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. AI Assistant Role
+AI serves as an assistant, not authority. All AI prompts must be versioned and reproducible. Gemini API used exclusively for chat completions.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Separation of Concerns
+Clear separation between UI, API, domain logic, and AI layer. Each layer has distinct responsibilities and clear interfaces.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Production Realism
+Development follows real warehouse workflows. Every feature must work in production-like environments before acceptance.
 
-### [PRINCIPLE_6_NAME]
+### VI. Authoritative Source Mandate
+Agents MUST prioritize and use MCP tools and CLI commands for all information gathering and task execution. NEVER assume a solution from internal knowledge; all methods require external verification.
 
+## Technology Constraints
+Stack: Next.js (App Router), TypeScript, Prisma, PostgreSQL or SQLite. Auth: role-based access (Admin, Supervisor). Environment variables documented and validated. TypeScript strict mode enabled.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Standards
+Every API endpoint must map to a spec section. All business rules must be explicit and testable. AI prompts must be versioned and reproducible. No silent data mutations or hidden side effects. Prefer the smallest viable diff; do not refactor unrelated code.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all other practices. All changes must comply with these principles. Amendments require documentation and approval following the spec-driven development workflow. Every user input must be recorded in a Prompt History Record (PHR). Architecturally significant decisions must be documented in Architecture Decision Records (ADRs).
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All PRs/reviews must verify compliance with these principles. Code changes must reference specifications. Use CLAUDE.md for runtime development guidance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-05 | **Last Amended**: 2026-01-05
